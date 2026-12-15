@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # React 19 + Vite Learning Log
 
 บันทึกการเรียนรู้การพัฒนาเว็บแอปพลิเคชันด้วย **React 19** และ **Vite** ผ่านการทำมินิแอปจัดการข้อมูลประชากร พร้อมระบบสลับธีม `light` / `dark` และบันทึกค่าธีมลง `localStorage`
@@ -38,3 +39,6 @@
 ```bash
 npm install
 npm run dev
+=======
+Not finish
+>>>>>>> 1bea8ecca022685df802b172f0365f10f48815db
