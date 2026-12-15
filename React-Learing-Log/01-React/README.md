@@ -1,16 +1,40 @@
-# React + Vite
+# React 19 + Vite Learning Log
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+บันทึกการเรียนรู้การพัฒนาเว็บแอปพลิเคชันด้วย **React 19** และ **Vite** ผ่านการทำมินิแอปจัดการข้อมูลประชากร พร้อมระบบสลับธีม `light` / `dark` และบันทึกค่าธีมลง `localStorage`
 
-Currently, two official plugins are available:
+*(หมายเหตุ: โค้ดใน repo นี้เป็น snapshot ระหว่างเรียนที่ยังอยู่ระหว่างการพัฒนาและเก็บรายละเอียดเพิ่มเติม)*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- **Frontend:** React 19, Vite, JavaScript (JSX)
+- **Styling:** CSS3, CSS Variables, Glassmorphism
+- **Icons:** React Icons
+- **Tooling:** Git, GitHub, VS Code
 
-## React Compiler
+## What I Built & Learned
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. State, Props & Component Structure
+- สร้าง state พื้นฐาน (`age`, `theme`) และ array state (`data`) พร้อมกำหนด `key` (`item.id`) ใน `Population` เพื่อส่งต่อไปยัง `User`
+- แยก UI ออกเป็น components (`Header`, `AddForm`, `Population`, `User`) และส่งต่อข้อมูลหรือฟังก์ชันผ่าน `props`
+- เพิ่มฟีเจอร์ลบรายการประชากรด้วย `.filter()` และควบคุมการซ่อน/แสดงรายการด้วย boolean state (`show`) ใน `Population`
 
-## Expanding the ESLint configuration
+### 2. Form Handling & Unique IDs
+- ผูก input (`name`) และ `select` (`gender`) ใน `AddForm` เข้ากับ state แบบ controlled component
+- ป้องกันการรีเฟรชหน้าเมื่อกด submit ด้วย `e.preventDefault()` และปิดปุ่มบันทึกเมื่อยังไม่ได้กรอกชื่อด้วย `name.trim() === ""`
+- เปลี่ยนการสร้าง `id` เป็น `crypto.randomUUID()` เพื่อลดโอกาสเกิด `id` ซ้ำเมื่อมีการลบแล้วเพิ่มข้อมูลใหม่
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 3. Theme Toggle (`light` / `dark`), `useEffect` & `localStorage`
+- เก็บสถานะ `theme` ไว้ใน `App` และส่ง `theme` กับ `setTheme` ไปให้ `Header` เพื่อสลับโหมดสว่าง/มืด พร้อมแสดงไอคอนจาก React Icons
+- ใช้ `useEffect` บันทึกค่า `theme` ลง `localStorage` (`"mode"`) ทุกครั้งที่เปลี่ยนค่า และดึงค่าจาก `localStorage` มาใช้เป็นค่าเริ่มต้นเมื่อเปิดหน้าเว็บใหม่
+
+## Bugs Encountered & Current Notes
+- **เรียก `setState` ใน `onClick` ผิดรูปแบบ:** เคยเขียน `onClick={setTheme(...)}` แบบเรียกตรงๆ จนรันทันทีตอน render จึงเปลี่ยนเป็น arrow function `() => setTheme(...)` เพื่อให้ทำงานเฉพาะตอนคลิก
+- **การส่งและรับ Props:** เคยเจอเคส prop ชื่อไม่ตรงกันหรือไม่ได้ส่ง prop ทำให้ `setData` เป็น `undefined` ตอนกด submit ฟอร์ม จึงปรับการส่ง props ใน `App` ให้ตรงกัน
+- **พื้นหลังธีมกับขอบด้านล่าง:** เคยเจอขอบขาวด้านล่างสุดตอนสลับธีม จึงจัดสไตล์ธีมผ่าน class ของ `theme` และปรับพื้นหลังให้รองรับโหมดสว่าง/มืด
+- **จุดที่ตั้งใจจะปรับต่อในรอบถัดไป:**
+  - เก็บรายการประชากร (`data`) ลง `localStorage` เพิ่มเติม
+  - เก็บรายละเอียดเล็กๆ ในโค้ด เช่น ข้อความปุ่ม `"เพื่ม"` ใน `App.jsx`, เครื่องหมายคำพูดรอบ `"Dark"` / `"Light"` ใน `Header.jsx`, การ `.trim()` ค่าก่อนบันทึกใน `AddForm.jsx` และการใช้ functional updater (`prev => ...`)
+
+## How to Run Locally
+```bash
+npm install
+npm run dev

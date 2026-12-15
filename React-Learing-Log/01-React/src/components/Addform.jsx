@@ -1,16 +1,20 @@
 import { useState } from 'react'
 import './Addform.css'
 
-export default function AddForm() {
+export default function AddForm({data, setData}) {
     const [name,setName] = useState("")
     const [gender,setGender] = useState("male")
 
     function saveData(e) {
         e.preventDefault()
         const user = {
+            id:crypto.randomUUID(),
             name:name,
             gender:gender
         }
+        setData([...data,user])
+        setName("")
+        setGender("male")
         
     }
     return (

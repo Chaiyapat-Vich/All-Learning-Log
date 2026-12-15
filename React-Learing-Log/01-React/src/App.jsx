@@ -1,10 +1,11 @@
-import { useState } from "react" 
+import { useState, useEffect } from "react" 
 import Header from "./components/Header"
 import Population from "./components/Population"
 import AddForm from "./components/Addform"
 function App() {
   const myName = "Chaiyapat"
   const [age, setAge] = useState(21)
+  const [theme, setTheme] = useState(localStorage.getItem("mode") || "light")
 
    const [data, setData] = useState([
         {id:1, name:"PopulationName01", gender : "male"},
@@ -16,7 +17,10 @@ function App() {
        setData(result) 
    } 
 
+   useEffect( () => {
+    localStorage.setItem("mode",theme)
 
+   },[theme])
 
  /*  function addAge() {
     setAge(age+1)    
@@ -31,8 +35,8 @@ function App() {
   } */
 
   return (
-    <>
-      <Header/>
+  <div className={theme} >
+      <Header theme={theme} setTheme={setTheme}/>
 
       <section>
       <h1>This is my Learning React and vite — {myName}</h1>
@@ -42,10 +46,9 @@ function App() {
       <button onClick={() => { setAge(21) }}>คืนค่าเริ่มต้น</button>
       </section>
 
+      <AddForm data={data} setData={setData}/>
       <Population data={data} detaleUser={detaleUser} title = "This message from Prop"/>
-
-      <AddForm/>
-    </>
+  </div>
   )
 }
 

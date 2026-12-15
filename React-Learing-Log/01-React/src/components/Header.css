@@ -1,10 +1,31 @@
+:root {
+  --page-bg: #f8fafc;
+  --page-text: #111827;
+  --card-bg: #ffffff;
+  --card-text: #111827;
+}
+
+.light {
+  --page-bg: #f8fafc;
+  --page-text: #111827;
+  --card-bg: #ffffff;
+  --card-text: #111827;
+}
+
+.dark {
+  --page-bg: #0f172a;
+  --page-text: #f8fafc;
+  --card-bg: #1e293b;
+  --card-text: #f8fafc;
+}
+
 nav {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 20px;
-  margin: 24px auto;
+  margin: 0 auto;
   border-radius: 20px;
   background: linear-gradient(
     135deg,
@@ -17,6 +38,7 @@ nav {
     0 8px 24px rgba(0, 0, 0, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   max-width: 1200px;
+  width: calc(100% - 80px);
   height: 70px;
 }
 
@@ -40,5 +62,6 @@ nav > button:last-child {
 }
 
 nav h1 {
-  margin-left: 10px;
+  margin: 0 0 0 10px;
+  font-size: 1.5rem;
 }

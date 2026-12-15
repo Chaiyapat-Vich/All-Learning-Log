@@ -1,11 +1,14 @@
 import menu from '../assets/menu.svg'
 import "./Header.css"
+import { BsFillSunFill } from "react-icons/bs";
+import { BsFillMoonStarsFill } from "react-icons/bs";
+
 
 /* const myStyle = {
     color:"red"
 } */
 
-function Header() {
+function Header({theme, setTheme}) {
     return (
         <nav>
             <span>
@@ -18,9 +21,9 @@ function Header() {
                 <button>About</button>
                 <button>Contact</button>
             </span>
-            
-            <button>Light/Dark</button>
-            
+
+                <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? <><BsFillMoonStarsFill size={15}/> "Dark" </> : <> <BsFillSunFill size={16}/> "Light" </>}</button> 
+
         </nav>
     )
 }
