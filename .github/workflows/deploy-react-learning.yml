@@ -28,11 +28,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+<<<<<<< HEAD
           cache: "npm"
           cache-dependency-path: "**/package-lock.json"
 
       - name: Build 01-React
         working-directory: React-Learning-Log/01-React
+=======
+          cache: 'npm'
+          cache-dependency-path: '**/package-lock.json'
+
+      - name: Build 01-React
+        working-directory: React-Learing-Log/01-React
+>>>>>>> 884bd46c328266145102669688396941e799858c
         run: |
           npm ci
           npm run build
@@ -47,6 +55,7 @@ jobs:
         run: |
           mkdir -p _site/React-Learning-Log/01-React
           mkdir -p _site/React-Learning-Log/02-TailWindCss
+
           cp -r React-Learning-Log/01-React/dist/. _site/React-Learning-Log/01-React/
           cp -r React-Learning-Log/02-TailWindCss/dist/. _site/React-Learning-Log/02-TailWindCss/
 
