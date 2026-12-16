@@ -1,0 +1,63 @@
+name: Deploy Learning Log to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: "**/package-lock.json"
+
+      - name: Build 01-React
+        working-directory: React-Learning-Log/01-React
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build 02-TailWindCss
+        working-directory: React-Learning-Log/02-TailWindCss
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble site output
+        run: |
+          mkdir -p _site/React-Learning-Log/01-React
+          mkdir -p _site/React-Learning-Log/02-TailWindCss
+          cp -r React-Learning-Log/01-React/dist/. _site/React-Learning-Log/01-React/
+          cp -r React-Learning-Log/02-TailWindCss/dist/. _site/React-Learning-Log/02-TailWindCss/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
