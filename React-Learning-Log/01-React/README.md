@@ -5,8 +5,7 @@
 *(หมายเหตุ: โค้ดใน repo นี้เป็น snapshot ระหว่างเรียนที่ยังอยู่ระหว่างการพัฒนาและเก็บรายละเอียดเพิ่มเติม)*
 
 ## Live Demo
-- **GitHub Pages:** [https://chaiyapat-vich.github.io/All-Learning-Log/](https://chaiyapat-vich.github.io/All-Learning-Log/)
-
+- **GitHub Pages:** [https://chaiyapat-vich.github.io/All-Learning-Log/React-Learning-Log/01-React]
 ## Tech Stack
 - **Frontend:** React 19, Vite, JavaScript (JSX)
 - **Styling:** CSS3, CSS Variables, Glassmorphism
@@ -30,7 +29,7 @@
 - ใช้ `useEffect` บันทึกค่า `theme` ลง `localStorage` (`"mode"`) ทุกครั้งที่เปลี่ยนค่า และดึงค่าจาก `localStorage` มาใช้เป็นค่าเริ่มต้นเมื่อเปิดหน้าเว็บใหม่
 
 ### 4. Deployment & Subfolder Setup
-- ตั้งค่า `base` ใน `vite.config.js` และสร้าง workflow ของ GitHub Actions เพื่อ build และ deploy โฟลเดอร์ย่อย `01-React` ขึ้น [GitHub Pages](https://chaiyapat-vich.github.io/All-Learning-Log/) อัตโนมัติเมื่อ push โค้ดไปยัง branch `main`
+- ตั้งค่า `base` ใน `vite.config.js` และสร้าง workflow ของ GitHub Actions เพื่อ build และ deploy โฟลเดอร์ย่อย `01-React` ขึ้น [GitHub Pages](https://chaiyapat-vich.github.io/All-Learning-Log/React-Learning-Log/01-React) อัตโนมัติเมื่อ push โค้ดไปยัง branch `main`
 
 ## Bugs Encountered & Current Notes
 - **เรียก `setState` ใน `onClick` ผิดรูปแบบ:** เคยเขียน `onClick={setTheme(...)}` แบบเรียกตรงๆ จนรันทันทีตอน render จึงเปลี่ยนเป็น arrow function `() => setTheme(...)` เพื่อให้ทำงานเฉพาะตอนคลิก
