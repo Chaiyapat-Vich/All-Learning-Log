@@ -4,6 +4,6 @@
 
 @layer base {
   body {
-    @apply bg-[#005b6b] text-white 
+    @apply bg-[#005b6b] text-white; 
   }
 }
