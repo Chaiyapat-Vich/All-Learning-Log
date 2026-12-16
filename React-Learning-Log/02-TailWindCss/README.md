@@ -3,7 +3,7 @@
 บันทึกการฝึกหัดใช้งาน **Tailwind CSS v4** ร่วมกับ **React + Vite** ภายใต้ `All-Learning-Log / React-Learning-Log / 02-TailWindCss` โดยอ้างอิงแนวทางพื้นฐานจากคอร์ส *Tailwind CSS v4 for Beginners | Full Course 2026* ของช่อง *Coder Coder* และนำมาปรับโครงสร้างเป็น Component ใน React
 
 ## Live Demo
-- GitHub Pages: `https://chaiyapat-vich.github.io/All-Learning-Log/React-Learning-Log/02-TailWindCss/`
+- GitHub Pages: [https://chaiyapat-vich.github.io/All-Learning-Log/React-Learning-Log/02-TailWindCss/]
 
 ## โครงสร้างไฟล์หลักที่ทำ
 - `src/App.jsx` — หน้าหลักและการจัดเลย์เอาต์ของแอป
