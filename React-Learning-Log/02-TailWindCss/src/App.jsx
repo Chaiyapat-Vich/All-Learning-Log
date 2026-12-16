@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import cityImg from './assets/city.jpg'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -11,7 +12,7 @@ function App() {
           My learning Tailwind!!!!
         </h1>
 
-        <img src="/public/city.jpg" alt="city" className='shrink-0 w-50 h-50 rounded-full'/>
+        <img src={cityImg} alt="city" className='shrink-0 w-50 h-50 rounded-full'/>
 
         <p className="max-w-xl leading-relaxed text-white">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident odit animi labore placeat veniam natus ut non itaque obcaecati? Blanditiis numquam quis sint aliquam. Recusandae fugiat quaerat quod voluptatibus perferendis.
